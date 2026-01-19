@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+{% extends 'index.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-12 grid-margin stretch-card">
+              <div class="card">
+                <div class="card-body">
+                  <h4 class="card-title">Basic form elements</h4>
+                  <form class="forms-sample" method="post" action="{%url 'update_category' trp_id=trips.id %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-group">
+                      <label for="exampleInputName1">Title</label>
+                      <input type="text" class="form-control" id="exampleInputName1" placeholder="title" name="trip_title" value="{{trips.title}}">
+                    </div>
+                    <div class="form-group">
+                      <label for="exampleInputEmail3">Destination</label>
+                      <input type="text" class="form-control" id="exampleInputEmail3" placeholder="destination" name="trip_destination" value="{{trips.destination}}">
+                    </div>
+                    <div class="form-group">
+                      <label for="exampleInputPassword4">Price</label>
+                      <input type="" class="form-control" id="exampleInputPassword4" placeholder="price" name="trip_price" value="{{trips.price}}">
+                    </div>
+                    <div class="form-group">
+                      <label for="exampleSelectGender">Trip mode</label>
+                        <select class="form-control" id="exampleSelectGender" name="trip_mode">
+                          <option>{{trips.mode}}</option>
+                          <option>Family package</option>
+                          <option>College package</option>
+                          <option>Strangers camp</option>
+                          <option>Hiking</option>
+                        </select>
+                      </div>
+                    <div class="form-group">
+                      <label for="exampleInputCity1">Duration</label>
+                      <input type="text" class="form-control" id="exampleInputCity1" placeholder="duration" name="trip_duration" value="{{trips.duration}}">
+                    </div>
+                    <div class="form-group">
+                      <label for="exampleInputCity1">Start/End Date</label>
+                      <input type="" class="form-control" id="exampleInputCity1" placeholder="date" name="trip_date" value="{{trips.trip_date}}">
+                    </div>
+                    <div class="form-group">
+                      <label for="exampleTextarea1">Description</label>
+                      <textarea class="form-control" id="exampleTextarea1" rows="4" name="trip_note">{{trips.description}}</textarea>
+                    </div>
+                      <div class="form-group">
+                      <label>Upload Image</label>
+                        <img src="{{trips.trip_imgs.url}}" width="100px" height="100px">
+                      <div class="input-group col-xs-12">
+                        <input type="file" class="form-control file-upload-info" placeholder="Upload Image" name="trip_img">
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                    <button class="btn btn-light">Cancel</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+</body>
+</html>
+{% endblock %}
